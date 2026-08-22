@@ -30,7 +30,7 @@
 // ...
 ACRX_DXF_DEFINE_MEMBERS(NEAnnotationEntity, AcDbEntity,
 AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent,
-AcDbProxyEntity::kAllAllowedBits, NEAnnotationEntity, ContourARX);
+AcDbProxyEntity::kAllAllowedBits, NEAnnotationEntity, FlahaCAD);
 
 const CString	NEAnnotationEntity::m_strAnnFmtNorth = CString("N %s");
 const CString	NEAnnotationEntity::m_strAnnFmtEast = CString("E %s");

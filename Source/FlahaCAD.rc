@@ -558,7 +558,7 @@ END
 IDD_LICENSE_KEY_SELECTION DIALOGEX 0, 0, 251, 49
 STYLE DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
 EXSTYLE WS_EX_APPWINDOW
-CAPTION "ContourARX� License Key"
+CAPTION "FlahaCAD License Key"
 FONT 8, "MS Sans Serif", 0, 0, 0x1
 BEGIN
     DEFPUSHBUTTON   "&OK",IDOK,69,28,50,14
@@ -830,12 +830,12 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName", "Atanu Banik\0"
-            VALUE "FileDescription", "ContourArx\0"
+            VALUE "FileDescription", "FlahaCAD\0"
             VALUE "FileVersion", "1, 0, 0, 1\0"
-            VALUE "InternalName", "ContourArx\0"
+            VALUE "InternalName", "FlahaCAD\0"
             VALUE "LegalCopyright", "Copyright � 2000\0"
             VALUE "LegalTrademarks", "ABan\0"
-            VALUE "OriginalFilename", "ContourArx.arx\0"
+            VALUE "OriginalFilename", "FlahaCAD.arx\0"
             VALUE "ProductName", "Contour ARX Application\0"
             VALUE "ProductVersion", "1, 0, 0, 1\0"
         END
@@ -1004,9 +1004,9 @@ END
 STRINGTABLE DISCARDABLE 
 BEGIN
     IDS_STRING_AUTH_CODE_TAG "Auth. Code"
-    IDS_ABOUTBOX            "&About ContourARX�"
+    IDS_ABOUTBOX            "&About FlahaCAD"
     IDS_STRING_COMPANY      "Atanu Banik"
-    IDS_STRING_SW_NAME      "ContourARX"
+    IDS_STRING_SW_NAME      "FlahaCAD"
     IDS_STRING_AUTH_CODE_VAL "001-PS-1999-2000"
 END
 

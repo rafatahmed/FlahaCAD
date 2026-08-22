@@ -142,7 +142,7 @@ BOOL CProtection::Initialize(const BOOL& bIsFirstRun /*= FALSE*/)
 			//AfxMessageBox(strMsg, MB_ICONINFORMATION);
 		}
 #endif //_DEBUG
-		ads_printf("\nWelcome to ContourARX\n");
+		ads_printf("\nWelcome to FlahaCAD\n");
 		if(m_iNoOfDaysAccessed > m_iNoOfAllowableAxessDays)
 			return FALSE;
 		

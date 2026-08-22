@@ -22,8 +22,10 @@ CCrossSectionProfileDefinition::CCrossSectionProfileDefinition(const AcGePoint3d
 {
 	m_arrayPoints.append(arrayPoints);
 	m_iIndexOfCenterPoint = iIndexOfCenterPoint;
-	assert(strlen(pszName) < MAX_PATH);
-	strcpy(m_szName, pszName);
+	const bool copied = LegacyTryCopy(m_szName, pszName);
+	assert(copied);
+	if(!copied)
+		m_szName[0] = '\0';
 }
 CCrossSectionProfileDefinition::~CCrossSectionProfileDefinition()
 {
@@ -61,7 +63,7 @@ CCrossSectionProfileDefinition* CCrossSectionProfileDefinition::Define()
 
 	pDefinition = 0L;
 	
-	strcpy(szName, "");
+	szName[0] = '\0';
 	do
 	{
 		//Input Name...
@@ -125,8 +127,12 @@ CCrossSectionProfileDefinition* CCrossSectionProfileDefinition::Define()
 		pDefinition->m_arrayPoints.append(AcGePoint3d(fX, fY, 0.0));
 	}
 	pDefinition->m_iIndexOfCenterPoint = iIndex;
-	assert(strlen(szName) < MAX_PATH);
-	strcpy(pDefinition->m_szName, szName);
+	if(!LegacyTryCopy(pDefinition->m_szName, szName))
+	{
+		ads_printf("\nERROR: Profile name is too long.");
+		delete pDefinition;
+		return 0L;
+	}
 
 #ifdef _DEBUG
 	POLYLINE(pDefinition->m_arrayPoints, "0");
@@ -151,5 +157,8 @@ CCrossSectionProfileSetting::CCrossSectionProfileSetting(const double& fStartCha
 {
 	m_fStartChainage = fStartChainage;
 	m_fEndChainage = fEndChainage;
-	strcpy(m_szProfileDefintionName, pszProfileDefintionName);
+	const bool copied = LegacyTryCopy(m_szProfileDefintionName, pszProfileDefintionName);
+	assert(copied);
+	if(!copied)
+		m_szProfileDefintionName[0] = '\0';
 }

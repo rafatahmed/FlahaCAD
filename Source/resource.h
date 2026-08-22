@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Developer Studio generated include file.
-// Used by ContourArx.rc
+// Used by FlahaCAD.rc
 //
 #define IDCALC                          3
 #define IDC_BUTTON_PICK_PLINE           3

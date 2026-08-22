@@ -64,7 +64,7 @@ void CLicenseKeySelectionDlg::OnOK()
 		strInfo = pszLicenseInfo;
 		delete []pszLicenseInfo;
 		//
-		CLicenseManager objLicenseManager(CLicenseManager::AppType::ContourARX, 0, 0);
+		CLicenseManager objLicenseManager(CLicenseManager::AppType::FlahaCAD, 0, 0);
 		if(!objLicenseManager.CheckValidity(strInfo))
 		{
 			//AfxMessageBox("Invalid License information provided!", MB_ICONSTOP);

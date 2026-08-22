@@ -10,7 +10,7 @@
 // _DEBUG symbol
 // Read this project readme.txt for more detail
 #if defined( _DEBUG) && !defined(DEBUG_AUTOCAD)
-    #pragma message("Building debug version of ContourArx.arx to be used with non-debug/Prod AutoCAD")
+    #pragma message("Building debug version of FlahaCAD.arx to be used with non-debug/Prod AutoCAD")
     #define _DEBUG_WAS_DEFINED
     #undef _DEBUG
 #endif
@@ -27,7 +27,7 @@
 
 /*
 #ifndef _ATANU_BANIK
-    #pragma message("Building ContourArx.ARX for Self use")
+    #pragma message("Building FlahaCAD.ARX for Self use")
 	#define _ATANU_BANIK
 #endif
 */

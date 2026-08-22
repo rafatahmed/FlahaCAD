@@ -428,16 +428,15 @@ void CXSectionDwg::DrawAxis(const AcGePoint3d& ptLLCOfExtent, const XSECDATAEX& 
 	TEXTLEFT(PtStart, RecParam.data.szElevTag, 0.0, RecParam.data.dRowAnnSize, RecParam.data.szLyrAxis);
 	
 	{//Datum 
-		char szTmp01[_MAX_PATH];
 		char szTmp02[_MAX_PATH];
 		
 		PtStart.x	= ptLLCOfExtent.x + (RecParam.data.dRowAnnSize / 2.0);	PtStart.y  = ptLLCOfExtent.y	+ (RecParam.data.dRowHt * iNumOfRows) + (1.25 * RecParam.data.dRowAnnSize);	PtStart.z = 0.0;
 		
-		strcpy(szTmp01, RecParam.data.szDatumTag);
 		ads_rtos (fDatum, 2, 3, szTmp02);
-		strcat(szTmp01, szTmp02);
+		CString strDatumLabel(RecParam.data.szDatumTag);
+		strDatumLabel += szTmp02;
 		PtStart.y += fTitleXtn;
-		TEXTLEFT(PtStart, szTmp01, 0.0, RecParam.data.dRowAnnSize, RecParam.data.szLyrAxis);
+		TEXTLEFT(PtStart, strDatumLabel, 0.0, RecParam.data.dRowAnnSize, RecParam.data.szLyrAxis);
 	}
 	ptGraphOrg = ptLLCOfExtent;
 	ptGraphOrg.x += fLeftOfXAxisWid;

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Keep this machine-specific file uncommitted; copy it to FlahaCAD.Local.props. -->
+    <ObjectArx2018Dir>C:\Path\To\Autodesk_ObjectARX_2018_Win_64_and_32_Bit\</ObjectArx2018Dir>
+    <!-- Optional: enables F5 debugging with the local AutoCAD installation. -->
+    <AutoCAD2018Exe>C:\Path\To\AutoCAD 2018\acad.exe</AutoCAD2018Exe>
+    <AutoCAD2018WorkingDirectory>C:\Path\To\AutoCAD 2018</AutoCAD2018WorkingDirectory>
+  </PropertyGroup>
+</Project>

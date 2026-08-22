@@ -1,4 +1,4 @@
-LIBRARY     ContourArx
+LIBRARY     FlahaCAD
 
 EXPORTS     acrxEntryPoint
             acrxGetApiVersion

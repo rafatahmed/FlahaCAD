@@ -5,6 +5,7 @@
 #include "ContourApp.h"
 #include "ResourceHelper.h"
 #include "ProfileDataDlg.h"
+#include "DialogStringSafety.h"
 #include "ContourApp.h"
 #include "ContourApp.h"       // the Application
 #include <math.h>
@@ -168,7 +169,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_ANNOTATION))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrAnnotation, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_ANNOTATION, m_Rec.data.szLyrAnnotation, strTmp, "Annotation layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_LYR_TOP_SURFACE)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -178,7 +180,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_TOP_SURFACE))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrTopSurface, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_TOP_SURFACE, m_Rec.data.szLyrTopSurface, strTmp, "Top-surface layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_LYR_ORDINATE)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -188,7 +191,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_ORDINATE))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrOrdinate, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_ORDINATE, m_Rec.data.szLyrOrdinate, strTmp, "Ordinate layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_LYR_AXIS)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -198,7 +202,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_AXIS))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrAxis, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_AXIS, m_Rec.data.szLyrAxis, strTmp, "Axis layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_PROFILE_LABEL)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
 	if((strTmp.Find('%') >= 0) || (strlen(strTmp) <= 0))
@@ -208,7 +213,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_PROFILE_LABEL))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szProfileTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_PROFILE_LABEL, m_Rec.data.szProfileTag, strTmp, "Profile label"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_ELEV_TAG)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
 	if(strlen(strTmp) <= 0)
@@ -218,7 +224,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_ELEV_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szElevTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_ELEV_TAG, m_Rec.data.szElevTag, strTmp, "Elevation tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_DISTANCE_TAG)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
 	if(strlen(strTmp) <= 0)
@@ -228,7 +235,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_DISTANCE_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szDistanceTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_DISTANCE_TAG, m_Rec.data.szDistanceTag, strTmp, "Distance tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_CUM_DISTANCE_TAG)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
 	if(strlen(strTmp) <= 0)
@@ -238,7 +246,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_CUM_DISTANCE_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szCumDistanceTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_CUM_DISTANCE_TAG, m_Rec.data.szCumDistanceTag, strTmp, "Cumulative-distance tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_DATUM_TAG)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
 	if(strlen(strTmp) <= 0)
@@ -248,7 +257,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_DATUM_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szDatumTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_DATUM_TAG, m_Rec.data.szDatumTag, strTmp, "Datum tag"))
+		return;
 
 	//
 	GetDlgItem(IDC_EDIT_NORTHING_TAG)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
@@ -259,7 +269,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_NORTHING_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szNorthingTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_NORTHING_TAG, m_Rec.data.szNorthingTag, strTmp, "Northing tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_EASTING_TAG)->GetWindowText(strTmp); strTmp.TrimLeft(); strTmp.TrimRight();
 	if(strlen(strTmp) <= 0)
@@ -269,7 +280,8 @@ void CProfileDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_EASTING_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szEastingTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_EASTING_TAG, m_Rec.data.szEastingTag, strTmp, "Easting tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_NUM_TXT_SIZE)->GetWindowText(strTmp);
 	m_Rec.data.dNumAnnSize = atof(strTmp);

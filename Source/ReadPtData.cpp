@@ -176,7 +176,7 @@ static BOOL ReadNextRecord(CStdioFile& FileInp, POINTDATA& Rec, const int& iFile
 			CString strDesc;
 			double d1, d2, d3;
 			
-			strcpy(Rec.szDesc, "");
+			Rec.szDesc[0] = '\0';
 			if((iFileType == 3) || (iFileType == 4))
 			{//Get Point Description....
 				if(!FetchPointDesc(strLine, strDesc, strLine, iSepType))
@@ -185,10 +185,11 @@ static BOOL ReadNextRecord(CStdioFile& FileInp, POINTDATA& Rec, const int& iFile
 					return FALSE;
 				}
 				
-				if(strlen(strDesc) >= _MAX_PATH)
-					strDesc = strDesc.Mid(0, _MAX_PATH - 2);//Ignore string lengthier than '_MAX_PATH'
-				
-				strcpy(Rec.szDesc, strDesc);
+				if(!LegacyTryCopy(Rec.szDesc, strDesc))
+				{
+					AfxMessageBox("ERROR: Point description is too long", MB_ICONSTOP);
+					return FALSE;
+				}
 			}
 			//
 			if(!FetchPointData(strLine, d1, d2, d3, iSepType))

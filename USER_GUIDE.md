@@ -1,13 +1,13 @@
-# ContourARX user guide
+# FlahaCAD user guide
 
 ## Before you start
 
-ContourARX is an AutoCAD 2018 plug-in. It is not a standalone program.
+FlahaCAD is an AutoCAD 2018 plug-in. It is not a standalone program.
 
 1. Start AutoCAD 2018 (64-bit).
 2. Enter `APPLOAD`.
-3. Load `x64\Debug\ContourArx.arx` while testing, or `x64\Release\ContourArx.arx` for normal use.
-4. Confirm that the command line reports `ContourArx.arx successfully loaded.`
+3. Load `x64\Debug\FlahaCAD.arx` while testing, or `x64\Release\FlahaCAD.arx` for normal use.
+4. Confirm that the command line reports `FlahaCAD.arx successfully loaded.`
 
 Load the ARX once per AutoCAD session. If you rebuild it, unload it or restart
 AutoCAD before replacing the file.
@@ -93,7 +93,7 @@ earthwork quantities in dedicated road-design software before construction.
 
 | Command | Purpose |
 | --- | --- |
-| `AboutContour` | Shows ContourARX information. Use this first to confirm loading. |
+| `AboutContour` | Shows FlahaCAD information. Use this first to confirm loading. |
 | `SetParam` | Sets contour generation parameters. |
 | `ImportData` | Imports point data for contour work. |
 | `ChkContourPoints` | Checks and removes duplicate/invalid contour points. |
@@ -133,6 +133,6 @@ earthwork quantities in dedicated road-design software before construction.
   AutoCAD and the ARX are both 64-bit.
 - **ARX file is locked during build**: close AutoCAD, or unload the ARX first.
 - **System Variable Monitor warning**: this is an AutoCAD settings warning,
-  not a ContourARX error. `MIRRTEXT` and `SDI` are not modified by ContourARX.
+  not a FlahaCAD error. `MIRRTEXT` and `SDI` are not modified by FlahaCAD.
 - **Start with a small test dataset**: confirm the points, TIN, and contour
   interval before processing a production survey.

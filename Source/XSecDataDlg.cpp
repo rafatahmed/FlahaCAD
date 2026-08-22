@@ -3,6 +3,7 @@
 #include "stdafx.h"
 #include "ResourceHelper.h"
 #include "XSecDataDlg.h"
+#include "DialogStringSafety.h"
 #include "ContourApp.h"
 #include "Util.h"
 
@@ -158,7 +159,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_NORTHING_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szNorthingTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_NORTHING_TAG, m_Rec.data.szNorthingTag, strTmp, "Northing tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_EASTING_TAG)->GetWindowText(strTmp);
 	if(strlen(strTmp) <= 0)
@@ -168,7 +170,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_EASTING_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szEastingTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_EASTING_TAG, m_Rec.data.szEastingTag, strTmp, "Easting tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_ELEV_TAG)->GetWindowText(strTmp);
 	if(strlen(strTmp) <= 0)
@@ -178,7 +181,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_ELEV_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szElevTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_ELEV_TAG, m_Rec.data.szElevTag, strTmp, "Elevation tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_OFFSET_TAG)->GetWindowText(strTmp);
 	if(strlen(strTmp) <= 0)
@@ -188,7 +192,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_OFFSET_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szOffsetTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_OFFSET_TAG, m_Rec.data.szOffsetTag, strTmp, "Offset tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_DATUM_TAG)->GetWindowText(strTmp);
 	if(strlen(strTmp) <= 0)
@@ -198,7 +203,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_DATUM_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szDatumTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_DATUM_TAG, m_Rec.data.szDatumTag, strTmp, "Datum tag"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_EXAG_VERT)->GetWindowText(strTmp);
 	m_Rec.data.dYScale = atof(strTmp);
@@ -303,7 +309,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_ANNOTATION))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrAnnotation, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_ANNOTATION, m_Rec.data.szLyrAnnotation, strTmp, "Annotation layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_LYR_TOP_SURFACE)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -313,7 +320,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_TOP_SURFACE))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrTopSurface, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_TOP_SURFACE, m_Rec.data.szLyrTopSurface, strTmp, "Top-surface layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_LYR_ORDINATE)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -323,7 +331,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_ORDINATE))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrOrdinate, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_ORDINATE, m_Rec.data.szLyrOrdinate, strTmp, "Ordinate layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_LYR_AXIS)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -333,7 +342,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_LYR_AXIS))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szLyrAxis, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_AXIS, m_Rec.data.szLyrAxis, strTmp, "Axis layer name"))
+		return;
 	//
 	GetDlgItem(IDC_EDIT_CS_LABEL_TAG)->GetWindowText(strTmp);
 	if(strTmp.Find('%') >= 0)
@@ -343,7 +353,8 @@ void CXSecDataDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_CS_LABEL_TAG))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_Rec.data.szXSecLabelTag, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_CS_LABEL_TAG, m_Rec.data.szXSecLabelTag, strTmp, "Cross-section label prefix"))
+		return;
 	//Sheet Detail
 	//
 	GetDlgItem(IDC_EDIT_SHEET_WIDTH)->GetWindowText(strTmp);

@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "ContourApp.h"
 #include "AnnotationParamDlg.h"
+#include "DialogStringSafety.h"
 #include "ResourceHelper.h"
 #include "DrawUtil.h"
 #include "Util.h"
@@ -119,7 +120,7 @@ void CAnnotationParamDlg::OnOK()
 		m_RecModified.fRotAngle = DTOR(m_RecModified.fRotAngle);
 	}
 	//Lyr......
-	strcpy(m_RecModified.szLyr, "Invalid");
+	(void)LegacyTryCopy(m_RecModified.szLyr, "Invalid");
 	if(((CButton*)GetDlgItem(IDC_RADIO_LYR_AUTO))->GetCheck())
 		m_RecModified.iLyrType = 1;
 	else if	(((CButton*)GetDlgItem(IDC_RADIO_LYR_CUR))->GetCheck())
@@ -136,8 +137,8 @@ void CAnnotationParamDlg::OnOK()
 			((CEdit*)GetDlgItem(IDC_EDIT_LYR))->SetSel(0, -1);
 			return;
 		}
-		if(strlen(strTmp) < sizeof(m_RecModified.szLyr))
-			strcpy(m_RecModified.szLyr, strTmp);
+		if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR, m_RecModified.szLyr, strTmp, "Layer name"))
+			return;
 	}
 	m_RecModified.bForceAnnotation = ((CButton*)GetDlgItem(IDC_CHECK_FORCE_ANN))->GetCheck();
 	CDialog::OnOK();

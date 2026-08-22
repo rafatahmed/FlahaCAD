@@ -15,7 +15,7 @@ bool CProtectionInterface::GetLicenseKeyFromUser(char*& pszKey) const
 		return false;
 	}
 	pszKey = new char[strlen(pszLicenseKey) + 1];
-	strcpy(pszKey, pszLicenseKey);
+	memcpy(pszKey, pszLicenseKey, strlen(pszLicenseKey) + 1);
 
 	return true;
 }

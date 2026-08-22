@@ -8,7 +8,7 @@
 
 
 ACRX_DXF_DEFINE_MEMBERS(CDwgParamObj, AcDbObject,
-AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent, 0, ContourDwgParam, ContourARX);
+AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent, 0, ContourDwgParam, FlahaCAD);
 CDwgParamObj::CDwgParamObj()
 {
 	//Default Data....
@@ -19,15 +19,15 @@ CDwgParamObj::CDwgParamObj()
 	m_DwgParam.fTxtSpaMF = -1;
 	m_DwgParam.bIsRegistered = FALSE;
 
-	strcpy(m_DwgParam.szPointXDFlag, "POINT_CONTOUR");
-	strcpy(m_DwgParam.szAppName,	 "ATANU_BANIK");
-	strcpy(m_DwgParam.szPointLyr,	 "POINT");
-	strcpy(m_DwgParam.szTriangleLyr, "TRIANGLE");
-	strcpy(m_DwgParam.szElevLyrPrefix,	 "CONTOUR_");
+	(void)LegacyTryCopy(m_DwgParam.szPointXDFlag, "POINT_CONTOUR");
+	(void)LegacyTryCopy(m_DwgParam.szAppName,	 "ATANU_BANIK");
+	(void)LegacyTryCopy(m_DwgParam.szPointLyr,	 "POINT");
+	(void)LegacyTryCopy(m_DwgParam.szTriangleLyr, "TRIANGLE");
+	(void)LegacyTryCopy(m_DwgParam.szElevLyrPrefix,	 "CONTOUR_");
 	m_DwgParam.chDotSeparator = '-';
 
-	strcpy(m_DwgParam.szSpotLevLyr,		"SPOT_LEVEL");
-	strcpy(m_DwgParam.szSpotLevBlock,	"");
+	(void)LegacyTryCopy(m_DwgParam.szSpotLevLyr,		"SPOT_LEVEL");
+	(void)LegacyTryCopy(m_DwgParam.szSpotLevBlock,	"");
 	m_DwgParam.fSpotLevTxtHt = -1.0;
 	m_DwgParam.fSpotLevRotAngle = 0.0;
 
@@ -39,7 +39,7 @@ CDwgParamObj::CDwgParamObj()
 	m_AnnParam.bForceAnnotation	= TRUE;
 	m_AnnParam.bForceAnnotation	= FALSE;
 
-	strcpy(m_AnnParam.szLyr, "");
+	(void)LegacyTryCopy(m_AnnParam.szLyr, "");
 	m_AnnParam.iLyrType = 1;		//1 = Respective Elev. Layer;
 }
 CDwgParamObj::~CDwgParamObj()

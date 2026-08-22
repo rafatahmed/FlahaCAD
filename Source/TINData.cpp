@@ -10,7 +10,7 @@
 #include "TIN.h"
 
 ACRX_DXF_DEFINE_MEMBERS(CTINData, AcDbObject,
-AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent, 0, ContourData, ContourARX);
+AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent, 0, ContourData, FlahaCAD);
 void CTINData::DeallocateTrgArray(CTrianglePtrArray& TrgArray)
 {
 	int i;

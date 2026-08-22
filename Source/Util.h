@@ -12,15 +12,16 @@
 
 typedef CArray<double, double> CDoubleArray;
 
-inline int XtractStrFrEntData(struct resbuf* pEntData, const int& iDXFCode, char* pszText)
+template <size_t bufferSize>
+inline int XtractStrFrEntData(struct resbuf* pEntData, const int& iDXFCode,
+                              char (&pszText)[bufferSize])
 {
 	struct resbuf* pTemp;
 	for(pTemp = pEntData; pTemp != 0L; pTemp = pTemp->rbnext)
 	{
 		if(pTemp->restype == iDXFCode)
 		{
-			strcpy(pszText, pTemp->resval.rstring);
-			return 1;
+			return LegacyTryCopy(pszText, pTemp->resval.rstring) ? 1 : -1;
 		}
 	}
 	return 0;

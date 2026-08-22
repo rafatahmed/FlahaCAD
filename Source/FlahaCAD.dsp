@@ -1,24 +1,24 @@
-# Microsoft Developer Studio Project File - Name="ContourArx" - Package Owner=<4>
+# Microsoft Developer Studio Project File - Name="FlahaCAD" - Package Owner=<4>
 # Microsoft Developer Studio Generated Build File, Format Version 6.00
 # ** DO NOT EDIT **
 
 # TARGTYPE "Win32 (x86) Dynamic-Link Library" 0x0102
 
-CFG=ContourArx - Win32 Release
+CFG=FlahaCAD - Win32 Release
 !MESSAGE This is not a valid makefile. To build this project using NMAKE,
 !MESSAGE use the Export Makefile command and run
 !MESSAGE 
-!MESSAGE NMAKE /f "ContourArx.mak".
+!MESSAGE NMAKE /f "FlahaCAD.mak".
 !MESSAGE 
 !MESSAGE You can specify a configuration when running NMAKE
 !MESSAGE by defining the macro CFG on the command line. For example:
 !MESSAGE 
-!MESSAGE NMAKE /f "ContourArx.mak" CFG="ContourArx - Win32 Release"
+!MESSAGE NMAKE /f "FlahaCAD.mak" CFG="FlahaCAD - Win32 Release"
 !MESSAGE 
 !MESSAGE Possible choices for configuration are:
 !MESSAGE 
-!MESSAGE "ContourArx - Win32 Release" (based on "Win32 (x86) Dynamic-Link Library")
-!MESSAGE "ContourArx - Win32 Debug" (based on "Win32 (x86) Dynamic-Link Library")
+!MESSAGE "FlahaCAD - Win32 Release" (based on "Win32 (x86) Dynamic-Link Library")
+!MESSAGE "FlahaCAD - Win32 Debug" (based on "Win32 (x86) Dynamic-Link Library")
 !MESSAGE 
 
 # Begin Project
@@ -29,7 +29,7 @@ CPP=cl.exe
 MTL=midl.exe
 RSC=rc.exe
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 0
@@ -52,9 +52,9 @@ BSC32=bscmake.exe
 # ADD BSC32 /nologo
 LINK32=link.exe
 # ADD BASE LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:windows /dll /machine:I386
-# ADD LINK32 acad.lib rxapi.lib acedapi.lib Libacge.lib Acgiapi.lib License.lib /nologo /base:"0x1c000000" /entry:"DllEntryPoint@12" /subsystem:windows /dll /incremental:yes /machine:I386 /nodefaultlib:"libc.lib" /out:".\Release\ContourArx.arx" /libpath:"..\..\LicenseKeyGenerator\License\Release"
+# ADD LINK32 acad.lib rxapi.lib acedapi.lib Libacge.lib Acgiapi.lib License.lib /nologo /base:"0x1c000000" /entry:"DllEntryPoint@12" /subsystem:windows /dll /incremental:yes /machine:I386 /nodefaultlib:"libc.lib" /out:".\Release\FlahaCAD.arx" /libpath:"..\..\LicenseKeyGenerator\License\Release"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # PROP BASE Use_MFC 0
 # PROP BASE Use_Debug_Libraries 1
@@ -78,15 +78,15 @@ BSC32=bscmake.exe
 # ADD BSC32 /nologo
 LINK32=link.exe
 # ADD BASE LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:windows /dll /debug /machine:I386
-# ADD LINK32 acad.lib rxapi.lib acedapi.lib Libacge.lib Acgiapi.lib License.lib /nologo /base:"0x1c000000" /entry:"DllEntryPoint@12" /subsystem:windows /dll /debug /machine:I386 /nodefaultlib:"libc.lib" /out:".\Debug\ContourArx.arx" /libpath:"..\..\LicenseKeyGenerator\License\Debug"
+# ADD LINK32 acad.lib rxapi.lib acedapi.lib Libacge.lib Acgiapi.lib License.lib /nologo /base:"0x1c000000" /entry:"DllEntryPoint@12" /subsystem:windows /dll /debug /machine:I386 /nodefaultlib:"libc.lib" /out:".\Debug\FlahaCAD.arx" /libpath:"..\..\LicenseKeyGenerator\License\Debug"
 # SUBTRACT LINK32 /map
 
 !ENDIF 
 
 # Begin Target
 
-# Name "ContourArx - Win32 Release"
-# Name "ContourArx - Win32 Debug"
+# Name "FlahaCAD - Win32 Release"
+# Name "FlahaCAD - Win32 Debug"
 # Begin Group "Source Files"
 
 # PROP Default_Filter "cpp;c;cxx;rc;def;r;odl;hpj;bat;for;f90"
@@ -97,11 +97,11 @@ LINK32=link.exe
 
 SOURCE=.\GridControlSource\GridCtrl_src\GridCell.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -112,11 +112,11 @@ SOURCE=.\GridControlSource\GridCtrl_src\GridCell.cpp
 
 SOURCE=.\GridControlSource\GridCtrl_src\GridCellBase.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -127,11 +127,11 @@ SOURCE=.\GridControlSource\GridCtrl_src\GridCellBase.cpp
 
 SOURCE=.\GridControlSource\NewCellTypes\GridCellCheck.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -142,11 +142,11 @@ SOURCE=.\GridControlSource\NewCellTypes\GridCellCheck.cpp
 
 SOURCE=.\GridControlSource\NewCellTypes\GridCellCombo.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -157,11 +157,11 @@ SOURCE=.\GridControlSource\NewCellTypes\GridCellCombo.cpp
 
 SOURCE=.\GridControlSource\NewCellTypes\GridCellDateTime.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -172,11 +172,11 @@ SOURCE=.\GridControlSource\NewCellTypes\GridCellDateTime.cpp
 
 SOURCE=.\GridControlSource\GridCtrl_src\GridCtrl.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -187,11 +187,11 @@ SOURCE=.\GridControlSource\GridCtrl_src\GridCtrl.cpp
 
 SOURCE=.\GridControlSource\GridCtrl_src\GridDropTarget.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -202,11 +202,11 @@ SOURCE=.\GridControlSource\GridCtrl_src\GridDropTarget.cpp
 
 SOURCE=.\GridControlSource\NewCellTypes\GridURLCell.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -217,11 +217,11 @@ SOURCE=.\GridControlSource\NewCellTypes\GridURLCell.cpp
 
 SOURCE=.\GridControlSource\GridCtrl_src\InPlaceEdit.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -232,11 +232,11 @@ SOURCE=.\GridControlSource\GridCtrl_src\InPlaceEdit.cpp
 
 SOURCE=.\GridControlSource\GridCtrl_src\TitleTip.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 # ADD CPP /Yu
 
@@ -268,11 +268,11 @@ SOURCE=.\EntitySelector.h
 
 SOURCE=.\AboutDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -281,11 +281,11 @@ SOURCE=.\AboutDlg.cpp
 
 SOURCE=.\ActivateDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -294,11 +294,11 @@ SOURCE=.\ActivateDlg.cpp
 
 SOURCE=.\AnnotationParamDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -307,11 +307,11 @@ SOURCE=.\AnnotationParamDlg.cpp
 
 SOURCE=.\ContourAnnotation.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -320,45 +320,45 @@ SOURCE=.\ContourAnnotation.cpp
 
 SOURCE=.\ContourApp.Cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
 # End Source File
 # Begin Source File
 
-SOURCE=.\ContourArx.cpp
+SOURCE=.\FlahaCAD.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
 # End Source File
 # Begin Source File
 
-SOURCE=.\ContourArx.def
+SOURCE=.\FlahaCAD.def
 # End Source File
 # Begin Source File
 
-SOURCE=.\ContourARX.rc
+SOURCE=.\FlahaCAD.rc
 # End Source File
 # Begin Source File
 
 SOURCE=.\ContourParamDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -367,11 +367,11 @@ SOURCE=.\ContourParamDlg.cpp
 
 SOURCE=.\ContourToolbar.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -380,11 +380,11 @@ SOURCE=.\ContourToolbar.cpp
 
 SOURCE=.\CoOrdMarker.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -393,11 +393,11 @@ SOURCE=.\CoOrdMarker.cpp
 
 SOURCE=.\CoOrdMarkerPropDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -410,11 +410,11 @@ SOURCE=.\CrossSectionProfileDefinition.cpp
 
 SOURCE=.\CurveCalculator.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -427,11 +427,11 @@ SOURCE=.\CutFillCalculatorForXSection.cpp
 
 SOURCE=.\DefineBoundaryDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -440,11 +440,11 @@ SOURCE=.\DefineBoundaryDlg.cpp
 
 SOURCE=.\DrawContourLines.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -453,11 +453,11 @@ SOURCE=.\DrawContourLines.cpp
 
 SOURCE=.\DrawUtil.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -466,11 +466,11 @@ SOURCE=.\DrawUtil.cpp
 
 SOURCE=.\DwgParamObj.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -479,11 +479,11 @@ SOURCE=.\DwgParamObj.cpp
 
 SOURCE=.\edreact.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -492,11 +492,11 @@ SOURCE=.\edreact.cpp
 
 SOURCE=.\GenGridData.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -505,11 +505,11 @@ SOURCE=.\GenGridData.cpp
 
 SOURCE=.\GenGridDataDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -518,11 +518,11 @@ SOURCE=.\GenGridDataDlg.cpp
 
 SOURCE=.\GenPtsDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -531,11 +531,11 @@ SOURCE=.\GenPtsDlg.cpp
 
 SOURCE=.\GenPtsFrMultiSegDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -544,11 +544,11 @@ SOURCE=.\GenPtsFrMultiSegDlg.cpp
 
 SOURCE=.\HAlignment.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -557,11 +557,11 @@ SOURCE=.\HAlignment.cpp
 
 SOURCE=.\HorzCurveDataDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -570,11 +570,11 @@ SOURCE=.\HorzCurveDataDlg.cpp
 
 SOURCE=.\ImportPts.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -583,11 +583,11 @@ SOURCE=.\ImportPts.cpp
 
 SOURCE=.\LicenseKeySelectionDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -596,11 +596,11 @@ SOURCE=.\LicenseKeySelectionDlg.cpp
 
 SOURCE=.\Line2PLine.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -609,11 +609,11 @@ SOURCE=.\Line2PLine.cpp
 
 SOURCE=.\ModifyAnnotationDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -622,11 +622,11 @@ SOURCE=.\ModifyAnnotationDlg.cpp
 
 SOURCE=.\NEAnnotationEntity.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -635,11 +635,11 @@ SOURCE=.\NEAnnotationEntity.cpp
 
 SOURCE=.\NEEntPropDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -648,11 +648,11 @@ SOURCE=.\NEEntPropDlg.cpp
 
 SOURCE=.\objreact.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -661,11 +661,11 @@ SOURCE=.\objreact.cpp
 
 SOURCE=.\PLineDataExtractor.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -674,11 +674,11 @@ SOURCE=.\PLineDataExtractor.cpp
 
 SOURCE=.\Profile.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -687,11 +687,11 @@ SOURCE=.\Profile.cpp
 
 SOURCE=.\ProfileDataDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -700,11 +700,11 @@ SOURCE=.\ProfileDataDlg.cpp
 
 SOURCE=.\ProfileDwgAttrs.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -713,11 +713,11 @@ SOURCE=.\ProfileDwgAttrs.cpp
 
 SOURCE=.\Protection.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -726,11 +726,11 @@ SOURCE=.\Protection.cpp
 
 SOURCE=.\ProtectionInterface.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -739,11 +739,11 @@ SOURCE=.\ProtectionInterface.cpp
 
 SOURCE=.\Purge.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -752,11 +752,11 @@ SOURCE=.\Purge.cpp
 
 SOURCE=.\QProfile.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -765,11 +765,11 @@ SOURCE=.\QProfile.cpp
 
 SOURCE=.\RailwayDsgnTemplateDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -778,11 +778,11 @@ SOURCE=.\RailwayDsgnTemplateDlg.cpp
 
 SOURCE=.\RailXSectionTemplate.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -791,11 +791,11 @@ SOURCE=.\RailXSectionTemplate.cpp
 
 SOURCE=.\ReadPtData.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -804,11 +804,11 @@ SOURCE=.\ReadPtData.cpp
 
 SOURCE=.\resourcehelper.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -817,11 +817,11 @@ SOURCE=.\resourcehelper.cpp
 
 SOURCE=.\ResultDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -839,11 +839,11 @@ SOURCE=.\stdafx.cpp
 
 SOURCE=.\Structures.Cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -852,11 +852,11 @@ SOURCE=.\Structures.Cpp
 
 SOURCE=.\SubRoutines.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -865,11 +865,11 @@ SOURCE=.\SubRoutines.cpp
 
 SOURCE=.\SystemRegistryManager.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -878,11 +878,11 @@ SOURCE=.\SystemRegistryManager.cpp
 
 SOURCE=.\TIN.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -891,11 +891,11 @@ SOURCE=.\TIN.cpp
 
 SOURCE=.\TINData.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -904,11 +904,11 @@ SOURCE=.\TINData.cpp
 
 SOURCE=.\TINEntity.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -925,11 +925,11 @@ SOURCE=.\VAlignment.h
 
 SOURCE=.\Volume.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -938,11 +938,11 @@ SOURCE=.\Volume.cpp
 
 SOURCE=.\XData.Cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -951,11 +951,11 @@ SOURCE=.\XData.Cpp
 
 SOURCE=.\XSecDataDlg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -964,11 +964,11 @@ SOURCE=.\XSecDataDlg.cpp
 
 SOURCE=.\XSection.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 
@@ -977,11 +977,11 @@ SOURCE=.\XSection.cpp
 
 SOURCE=.\XSectionDwg.cpp
 
-!IF  "$(CFG)" == "ContourArx - Win32 Release"
+!IF  "$(CFG)" == "FlahaCAD - Win32 Release"
 
 # ADD CPP /Yu"stdafx.h"
 
-!ELSEIF  "$(CFG)" == "ContourArx - Win32 Debug"
+!ELSEIF  "$(CFG)" == "FlahaCAD - Win32 Debug"
 
 !ENDIF 
 

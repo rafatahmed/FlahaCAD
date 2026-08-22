@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "ContourApp.h"
 #include "ContourParamDlg.h"
+#include "DialogStringSafety.h"
 #include "ResourceHelper.h"
 #include "DrawUtil.h"
 #include "Util.h"
@@ -35,11 +36,11 @@ CContourParamDlg::CContourParamDlg(const CStringArray& BlkNameArray, const DWGPA
 		m_DwgParams.fTxtHeight	= 0;
 		m_DwgParams.fTxtSpaMF = 0;
 
-		strcpy(m_DwgParams.szPointXDFlag, "POINT_CONTOUR");
-		strcpy(m_DwgParams.szAppName, "ATANU_BANIK");
-		strcpy(m_DwgParams.szPointLyr, "POINT");
-		strcpy(m_DwgParams.szTriangleLyr, "TRIANGLE");
-		strcpy(m_DwgParams.szElevLyrPrefix, "CONTOUR_");
+		(void)LegacyTryCopy(m_DwgParams.szPointXDFlag, "POINT_CONTOUR");
+		(void)LegacyTryCopy(m_DwgParams.szAppName, "ATANU_BANIK");
+		(void)LegacyTryCopy(m_DwgParams.szPointLyr, "POINT");
+		(void)LegacyTryCopy(m_DwgParams.szTriangleLyr, "TRIANGLE");
+		(void)LegacyTryCopy(m_DwgParams.szElevLyrPrefix, "CONTOUR_");
 		m_DwgParams.chDotSeparator = '-';
 	}
 	//{{AFX_DATA_INIT(CContourParamDlg)
@@ -220,7 +221,8 @@ void CContourParamDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_POINT_LYR))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_DwgParams.szPointLyr, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_POINT_LYR, m_DwgParams.szPointLyr, strTmp, "Point layer name"))
+		return;
 
 	GetDlgItem(IDC_EDIT_TRG_LYR)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -230,7 +232,8 @@ void CContourParamDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_TRG_LYR))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_DwgParams.szTriangleLyr, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_TRG_LYR, m_DwgParams.szTriangleLyr, strTmp, "Triangle layer name"))
+		return;
 
 	GetDlgItem(IDC_EDIT_CONTOUR_LYR_PREFIX)->GetWindowText(strTmp);
 	if(!CContourApp::IsValidACADSymName(strTmp))
@@ -240,7 +243,8 @@ void CContourParamDlg::OnOK()
 		((CEdit*)GetDlgItem(IDC_EDIT_CONTOUR_LYR_PREFIX))->SetSel(0, -1);
 		return;
 	}
-	strcpy(m_DwgParams.szElevLyrPrefix, strTmp);
+	if(!CopyDialogStringOrShowError(this, IDC_EDIT_CONTOUR_LYR_PREFIX, m_DwgParams.szElevLyrPrefix, strTmp, "Contour layer prefix"))
+		return;
 
 	//Spot Level Related.....
 	if(TRUE == ((CButton*)GetDlgItem(IDC_CHECK_SP_LEVEL))->GetCheck())
@@ -255,7 +259,8 @@ void CContourParamDlg::OnOK()
 			((CEdit*)GetDlgItem(IDC_EDIT_LYR_SP_LEVEL))->SetSel(0, -1);
 			return;
 		}
-		strcpy(m_DwgParams.szSpotLevLyr, strTmp);
+		if(!CopyDialogStringOrShowError(this, IDC_EDIT_LYR_SP_LEVEL, m_DwgParams.szSpotLevLyr, strTmp, "Spot-level layer name"))
+			return;
 
 		iIndex = ((CComboBox*)GetDlgItem(IDC_COMBO_BLK_NAME))->GetCurSel();
 		if(iIndex == CB_ERR)
@@ -265,7 +270,8 @@ void CContourParamDlg::OnOK()
 			return;
 		}
 		((CComboBox*)GetDlgItem(IDC_COMBO_BLK_NAME))->GetLBText(iIndex, strTmp);
-		strcpy(m_DwgParams.szSpotLevBlock, strTmp);
+		if(!CopyDialogStringOrShowError(this, IDC_COMBO_BLK_NAME, m_DwgParams.szSpotLevBlock, strTmp, "Spot-level block name"))
+			return;
 
 		GetDlgItem(IDC_EDIT_SP_LEV_TXT_HT)->GetWindowText(strTmp);
 		m_DwgParams.fSpotLevTxtHt = atof(strTmp);

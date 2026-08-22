@@ -19,7 +19,7 @@
          remains Unicode internally, independently of this MFC setting. -->
     <CharacterSet>MultiByte</CharacterSet>
     <UseOfMfc>Dynamic</UseOfMfc>
-    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
@@ -29,43 +29,39 @@
          remains Unicode internally, independently of this MFC setting. -->
     <CharacterSet>MultiByte</CharacterSet>
     <UseOfMfc>Dynamic</UseOfMfc>
-    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{CC834B45-E862-4207-97DE-F76A28425E76}</ProjectGuid>
     <Keyword>MFCProj</Keyword>
-    <RootNamespace>ContourArx</RootNamespace>
-  </PropertyGroup>
-  <!-- An ARX is a DLL loaded by AutoCAD, not a standalone executable. -->
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <LocalDebuggerCommand>C:\Program Files\Autodesk\AutoCAD 2018\acad.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>C:\Program Files\Autodesk\AutoCAD 2018</LocalDebuggerWorkingDirectory>
-    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <LocalDebuggerCommand>C:\Program Files\Autodesk\AutoCAD 2018\acad.exe</LocalDebuggerCommand>
-    <LocalDebuggerWorkingDirectory>C:\Program Files\Autodesk\AutoCAD 2018</LocalDebuggerWorkingDirectory>
-    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <RootNamespace>FlahaCAD</RootNamespace>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="PropertySheets">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
-    <Import Project="ContourArx.Local.props" Condition="exists('ContourArx.Local.props')" />
+    <Import Project="FlahaCAD.Local.props" Condition="exists('FlahaCAD.Local.props')" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <!-- Set in ContourArx.Local.props or pass /p:ObjectArx2018Dir=... to MSBuild. -->
+    <!-- Set in FlahaCAD.Local.props or pass /p:ObjectArx2018Dir=... to MSBuild. -->
     <ObjectArx2018Dir Condition="'$(ObjectArx2018Dir)' == ''">$(ObjectArxSdkDir)</ObjectArx2018Dir>
     <ObjectArxIncludeDir Condition="'$(ObjectArxIncludeDir)' == ''">$(ObjectArx2018Dir)inc</ObjectArxIncludeDir>
     <ObjectArxPlatformIncludeDir Condition="'$(ObjectArxPlatformIncludeDir)' == ''">$(ObjectArx2018Dir)inc-x64</ObjectArxPlatformIncludeDir>
     <ObjectArxLibDir Condition="'$(ObjectArxLibDir)' == ''">$(ObjectArx2018Dir)lib-x64</ObjectArxLibDir>
-    <TargetName>ContourArx</TargetName>
+    <TargetName>FlahaCAD</TargetName>
     <TargetExt>.arx</TargetExt>
+    <!-- Keep intermediates unique to FlahaCAD after the project-file rename. -->
+    <IntDir>$(ProjectDir)..\x64\$(Configuration)\FlahaCAD\</IntDir>
+  </PropertyGroup>
+  <!-- An ARX is a DLL loaded by AutoCAD, not a standalone executable. -->
+  <PropertyGroup Condition="'$(AutoCAD2018Exe)' != ''">
+    <LocalDebuggerCommand>$(AutoCAD2018Exe)</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory Condition="'$(AutoCAD2018WorkingDirectory)' != ''">$(AutoCAD2018WorkingDirectory)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <!-- Ensure the UCRT headers (including crtdbg.h) are available to MFC. -->
-      <AdditionalIncludeDirectories>C:\Program Files %28x86%29\Windows Kits\10\Include\10.0.26100.0\ucrt;$(ProjectDir);$(ProjectDir)GridControlSource\GridCtrl_src;$(ProjectDir)GridControlSource\NewCellTypes;$(ObjectArxIncludeDir);$(ObjectArxPlatformIncludeDir);$(UniversalCRT_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)GridControlSource\GridCtrl_src;$(ProjectDir)GridControlSource\NewCellTypes;$(ObjectArxIncludeDir);$(ObjectArxPlatformIncludeDir);$(UniversalCRT_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>ACRXAPP;ACRX_APP;STRICT;WIN32;_WINDOWS;_WINDLL;_AFXDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <WarningLevel>Level4</WarningLevel>
@@ -78,10 +74,8 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>acad.lib;accore.lib;ac1st22.lib;rxapi.lib;acdb22.lib;acge22.lib;acgiapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <!-- Keep the SDK libraries explicit so command-line builds do not depend
-           on a Visual Studio developer-prompt environment. -->
-      <AdditionalLibraryDirectories>$(ObjectArxLibDir);C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64;$(VC_LibraryPath_x64);$(UniversalCRT_LibraryPath);$(WindowsSDK_LibraryPath_x64);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <ModuleDefinitionFile>ContourArx.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>$(ObjectArxLibDir);$(VC_LibraryPath_x64);$(UniversalCRT_LibraryPath);$(WindowsSDK_LibraryPath_x64);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>FlahaCAD.def</ModuleDefinitionFile>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
@@ -110,8 +104,8 @@
     <ClInclude Include="*.h" />
     <ClInclude Include="GridControlSource\GridCtrl_src\*.h" />
     <ClInclude Include="GridControlSource\NewCellTypes\*.h" />
-    <ResourceCompile Include="ContourArx.rc" />
-    <None Include="ContourArx.def" />
+    <ResourceCompile Include="FlahaCAD.rc" />
+    <None Include="FlahaCAD.def" />
   </ItemGroup>
   <Target Name="ValidateMigrationInputs" BeforeTargets="PrepareForBuild">
     <Error Condition="'$(ObjectArx2018Dir)' == ''" Text="Set ObjectArx2018Dir to the AutoCAD 2018 ObjectARX SDK root (for example C:\ObjectARX 2018\)." />

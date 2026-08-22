@@ -32,7 +32,7 @@
 // ...
 ACRX_DXF_DEFINE_MEMBERS(CVAlignment, AcDbEntity,
 AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent,
-AcDbProxyEntity::kNoOperation, CVAlignment, ContourARX);
+AcDbProxyEntity::kNoOperation, CVAlignment, FlahaCAD);
 
 AcGePoint3d		CVAlignment::m_TempVertex = AcGePoint3d(0.0, 0.0, 0.0);
 BOOL			CVAlignment::m_bDragModeOn = FALSE;

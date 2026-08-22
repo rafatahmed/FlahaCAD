@@ -2,9 +2,9 @@
 
 ## What was changed
 
-`ContourArx.sln` and `Source/ContourArx.vcxproj` replace the VC++ 6 x86 build
+`FlahaCAD.sln` and `Source/FlahaCAD.vcxproj` replace the VC++ 6 x86 build
 definition with Debug and Release **x64** configurations. The project emits
-`ContourArx.arx`, uses the ObjectARX 2018 include and `lib-x64` directories,
+`FlahaCAD.arx`, uses the ObjectARX 2018 include and `lib-x64` directories,
 and retains the existing MFC, resource, module-definition, and source layout.
 The legacy external activation dependency has been removed for this MIT
 licensed open-source build.
@@ -24,12 +24,12 @@ Assumptions made by this migration:
 
 1. Install the AutoCAD 2018 ObjectARX SDK and the Visual Studio 2022 C++
    x64 and MFC/ATL components.
-2. Copy `Source/ContourArx.Local.props.example` to
-   `Source/ContourArx.Local.props` and set the three paths. The default SDK
-   extraction folder is `C:\Autodesk\Autodesk_ObjectARX_2018_Win_64_and_32_Bit\`.
+2. Copy `Source/FlahaCAD.Local.props.example` to
+   `Source/FlahaCAD.Local.props` and set the local SDK and optional debugger
+   paths. The local file is ignored by Git.
    The local file is
    ignored by Git.
-3. Open `ContourArx.sln`, select `Release|x64`, and build.
+3. Open `FlahaCAD.sln`, select `Release|x64`, and build.
 
 The project stops before compilation with a clear error if the SDK headers,
 x64 ObjectARX library, licensing header, or licensing library is missing.
@@ -41,9 +41,8 @@ the compiler diagnostics produced by the configured build to update obsolete
 APIs; do not substitute headers or libraries from another AutoCAD release.
 The source tree includes a small `new.h` compatibility shim for an MFC header
 that still references that retired MSVC header when building with VS 2022.
-The project explicitly includes the Windows SDK UCRT path for `crtdbg.h`, which
-some MFC debug configurations otherwise fail to inherit. It pins to the
-installed Windows SDK 10.0.26100.0 for reproducible builds.
+The project relies on the installed Visual Studio and Windows SDK MSBuild
+properties rather than a specific workstation path or SDK patch version.
 ObjectARX 2018 internally uses Unicode `ACHAR` APIs. The legacy MFC UI source,
 however, uses ANSI `CString` and `char` buffers throughout, so the project
 retains the MBCS character set. Any ObjectARX API returning or requiring an

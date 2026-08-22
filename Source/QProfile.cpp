@@ -295,14 +295,13 @@ static void DrawAxis(const PROFILEDATAEX& RecParam, const AcGePoint3d& PtOrg, Ac
 		TEXTLEFT(PtStart, RecParam.data.szElevTag, 0.0, RecParam.data.dRowAnnSize, RecParam.data.szLyrAxis);
 	}
 	{//Datum 
-		char szTmp01[_MAX_PATH];
 		char szTmp02[_MAX_PATH];
 		
 		PtStart.x	= PtOrg.x + (RecParam.data.dRowAnnSize / 2.0);	PtStart.y  = PtOrg.y + (iRowCount * RecParam.data.dRowHt) + (1.25 * RecParam.data.dRowAnnSize);	PtStart.z = 0.0;
 		
-		strcpy(szTmp01, RecParam.data.szDatumTag);
 		ads_rtos (RecParam.data.dDatum, 2, 3, szTmp02);
-		strcat(szTmp01, szTmp02);
-		TEXTLEFT(PtStart, szTmp01, 0.0, RecParam.data.dRowAnnSize, RecParam.data.szLyrAxis);
+		CString strDatumLabel(RecParam.data.szDatumTag);
+		strDatumLabel += szTmp02;
+		TEXTLEFT(PtStart, strDatumLabel, 0.0, RecParam.data.dRowAnnSize, RecParam.data.szLyrAxis);
 	}
 }

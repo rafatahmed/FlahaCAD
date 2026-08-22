@@ -34,7 +34,7 @@
 // ...
 ACRX_DXF_DEFINE_MEMBERS(CHAlignment, AcDbEntity,
 AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent,
-AcDbProxyEntity::kNoOperation, CHAlignment, ContourARX);
+AcDbProxyEntity::kNoOperation, CHAlignment, FlahaCAD);
 
 AcGePoint3d		CHAlignment::m_TempVertex = AcGePoint3d(0.0, 0.0, 0.0);
 BOOL			CHAlignment::m_bDragModeOn = FALSE;
@@ -99,18 +99,18 @@ void CHAlignment::_InitializeData()
 		//
 		m_RecPflData.fProfilePathWidth = 3.0 * m_RecPflData.data.dSexonInterval;
 
-		strcpy(m_RecPflData.data.szNorthingTag,	"Northing in Metre");
-		strcpy(m_RecPflData.data.szEastingTag,	"Easting in Metre");
-		strcpy(m_RecPflData.data.szElevTag,		"R.L. in Metre");
-		strcpy(m_RecPflData.data.szDistanceTag,	"Distance in Metre");
-		strcpy(m_RecPflData.data.szCumDistanceTag,"Cumulative Distance in Metre");
-		strcpy(m_RecPflData.data.szDatumTag,		"Datum = ");
-		strcpy(m_RecPflData.data.szProfileTag,	"Profile");
+		(void)LegacyTryCopy(m_RecPflData.data.szNorthingTag,	"Northing in Metre");
+		(void)LegacyTryCopy(m_RecPflData.data.szEastingTag,	"Easting in Metre");
+		(void)LegacyTryCopy(m_RecPflData.data.szElevTag,		"R.L. in Metre");
+		(void)LegacyTryCopy(m_RecPflData.data.szDistanceTag,	"Distance in Metre");
+		(void)LegacyTryCopy(m_RecPflData.data.szCumDistanceTag,"Cumulative Distance in Metre");
+		(void)LegacyTryCopy(m_RecPflData.data.szDatumTag,		"Datum = ");
+		(void)LegacyTryCopy(m_RecPflData.data.szProfileTag,	"Profile");
 
-		strcpy(m_RecPflData.data.szLyrAnnotation, "PROFILE_ANNOTATION");
-		strcpy(m_RecPflData.data.szLyrTopSurface, "PROFILE_TOP_SURFACE");
-		strcpy(m_RecPflData.data.szLyrOrdinate,	"PROFILE_ORDINATE");
-		strcpy(m_RecPflData.data.szLyrAxis,		"PROFILE_AXIS");
+		(void)LegacyTryCopy(m_RecPflData.data.szLyrAnnotation, "PROFILE_ANNOTATION");
+		(void)LegacyTryCopy(m_RecPflData.data.szLyrTopSurface, "PROFILE_TOP_SURFACE");
+		(void)LegacyTryCopy(m_RecPflData.data.szLyrOrdinate,	"PROFILE_ORDINATE");
+		(void)LegacyTryCopy(m_RecPflData.data.szLyrAxis,		"PROFILE_AXIS");
 	}
 	memset(&m_RecXSecData, 0, sizeof(XSECDATAEX));
 	{//Initialize default data...
@@ -129,17 +129,17 @@ void CHAlignment::_InitializeData()
 		m_RecXSecData.data.dAutoDatumDenominator = 1.0;
 		m_RecXSecData.data.bAutoDatumFlag = TRUE;
 
-		strcpy(m_RecXSecData.data.szElevTag, "Elevation");
-		strcpy(m_RecXSecData.data.szNorthingTag, "Northing");
-		strcpy(m_RecXSecData.data.szEastingTag, "Easting");
-		strcpy(m_RecXSecData.data.szOffsetTag, "Offset");
-		strcpy(m_RecXSecData.data.szDatumTag, "Datum = ");
-		strcpy(m_RecXSecData.data.szXSecLabelTag, "C/S at Ch:");
+		(void)LegacyTryCopy(m_RecXSecData.data.szElevTag, "Elevation");
+		(void)LegacyTryCopy(m_RecXSecData.data.szNorthingTag, "Northing");
+		(void)LegacyTryCopy(m_RecXSecData.data.szEastingTag, "Easting");
+		(void)LegacyTryCopy(m_RecXSecData.data.szOffsetTag, "Offset");
+		(void)LegacyTryCopy(m_RecXSecData.data.szDatumTag, "Datum = ");
+		(void)LegacyTryCopy(m_RecXSecData.data.szXSecLabelTag, "C/S at Ch:");
 
-		strcpy(m_RecXSecData.data.szLyrAnnotation, "XSECN_ANNOTATION");
-		strcpy(m_RecXSecData.data.szLyrTopSurface, "XSECN_TOP_SURFACE");
-		strcpy(m_RecXSecData.data.szLyrOrdinate,	"XSECN_ORDINATE");
-		strcpy(m_RecXSecData.data.szLyrAxis,		"XSECN_AXIS");
+		(void)LegacyTryCopy(m_RecXSecData.data.szLyrAnnotation, "XSECN_ANNOTATION");
+		(void)LegacyTryCopy(m_RecXSecData.data.szLyrTopSurface, "XSECN_TOP_SURFACE");
+		(void)LegacyTryCopy(m_RecXSecData.data.szLyrOrdinate,	"XSECN_ORDINATE");
+		(void)LegacyTryCopy(m_RecXSecData.data.szLyrAxis,		"XSECN_AXIS");
 
 		m_RecXSecData.data.dSheetWid = 1000.0;
 		m_RecXSecData.data.dSheetHeight = 800.0;

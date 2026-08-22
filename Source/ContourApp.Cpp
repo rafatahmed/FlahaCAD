@@ -15,7 +15,7 @@
 const CString CContourApp::gStrDictionaryName("ATANU_BANIK");
 const CString CContourApp::gStrTINDataSexn ("CONTDATA");
 const CString CContourApp::gStrDwgParamSexn("DWGPARAM");
-const CString CContourApp::m_strConstThisARXName("ContourARX");
+const CString CContourApp::m_strConstThisARXName("FlahaCAD");
 //
 CStringArray	CContourApp::m_arrayRegisteredCmdGroups;
 CStringArray	CContourApp::m_arrayRegisteredCmds;

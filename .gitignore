@@ -1,5 +1,5 @@
 # Local ObjectARX SDK configuration and downloaded/extracted SDKs
-Source/ContourArx.Local.props
+Source/FlahaCAD.Local.props
 ObjectARX*/
 Autodesk_ObjectARX_*.exe
 %SystemDrive%/

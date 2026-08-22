@@ -5,6 +5,7 @@
 // conversion at the output boundary while the drawing-data APIs are ported.
 
 #include <stdio.h>
+#include <string.h>
 #include <vector>
 
 inline const char* LegacyAcutPrintfArgument(const CString& value)
@@ -12,41 +13,45 @@ inline const char* LegacyAcutPrintfArgument(const CString& value)
     return value.GetString();
 }
 
-inline char* LegacyStrcpy(char* destination, const char* source)
-{
-    return ::strcpy(destination, source);
-}
-
-inline ACHAR* LegacyStrcpy(ACHAR* destination, const ACHAR* source)
-{
-    return ::wcscpy(destination, source);
-}
-
-inline char* LegacyStrcpy(char* destination, const ACHAR* source)
+// Copy only when the entire source fits. This accepts array references so the
+// destination capacity cannot be omitted accidentally.
+template <size_t bufferSize>
+inline bool LegacyTryCopy(char (&destination)[bufferSize], const char* source)
 {
     if (source == NULL) {
         destination[0] = '\0';
-        return destination;
+        return true;
     }
 
-    const int count = WideCharToMultiByte(CP_ACP, 0, source, -1, NULL, 0,
-                                           NULL, NULL);
-    std::vector<char> ansi(static_cast<size_t>(count));
-    WideCharToMultiByte(CP_ACP, 0, source, -1, ansi.data(), count, NULL, NULL);
-    return ::strcpy(destination, ansi.data());
+    const size_t sourceLength = ::strlen(source);
+    if (sourceLength >= bufferSize)
+        return false;
+
+    ::memcpy(destination, source, sourceLength + 1U);
+    return true;
 }
 
-inline ACHAR* LegacyStrcpy(ACHAR* destination, const char* source)
+template <size_t bufferSize>
+inline bool LegacyTryCopy(char (&destination)[bufferSize], const CString& source)
+{
+    return LegacyTryCopy(destination, source.GetString());
+}
+
+template <size_t bufferSize>
+inline bool LegacyTryCopy(char (&destination)[bufferSize], const ACHAR* source)
 {
     if (source == NULL) {
-        destination[0] = L'\0';
-        return destination;
+        destination[0] = '\0';
+        return true;
     }
 
-    const int count = MultiByteToWideChar(CP_ACP, 0, source, -1, NULL, 0);
-    std::vector<ACHAR> wide(static_cast<size_t>(count));
-    MultiByteToWideChar(CP_ACP, 0, source, -1, wide.data(), count);
-    return ::wcscpy(destination, wide.data());
+    const int requiredSize = WideCharToMultiByte(CP_ACP, 0, source, -1, NULL,
+                                                  0, NULL, NULL);
+    if (requiredSize <= 0 || static_cast<size_t>(requiredSize) > bufferSize)
+        return false;
+
+    return WideCharToMultiByte(CP_ACP, 0, source, -1, destination,
+                               static_cast<int>(bufferSize), NULL, NULL) != 0;
 }
 
 class LegacyAChar
@@ -363,4 +368,3 @@ inline Acad::ErrorStatus LegacyAddCommand(
 #define ads_defun LegacyAdsDefun
 #undef ads_tblsearch
 #define ads_tblsearch LegacyAdsTblSearch
-#define strcpy LegacyStrcpy

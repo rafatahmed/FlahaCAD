@@ -29,7 +29,7 @@
 // ...
 ACRX_DXF_DEFINE_MEMBERS(CCoOrdMarker, AcDbEntity,
 AcDb::kDHL_CURRENT, AcDb::kMReleaseCurrent,
-AcDbProxyEntity::kAllAllowedBits, CCoOrdMarker, ContourARX);
+AcDbProxyEntity::kAllAllowedBits, CCoOrdMarker, FlahaCAD);
 
 
 const double CCoOrdMarker::m_fMinmMarkerSizeWRTRad = 0.15;

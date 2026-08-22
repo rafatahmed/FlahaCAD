@@ -1,11 +1,11 @@
-// ContourArx.cpp
+// FlahaCAD.cpp
 /////////////////////////////////////////////////////////
 
 #include "stdafx.h"           // MFC stuff
 
 #include "resourcehelper.h"   // temporary resource class
 #include "ContourApp.h"       // the Application
-// TODO: add your own includes here or in ContourArx.h
+// TODO: add your own includes here or in FlahaCAD.h
 #include "ContourParamDlg.h"
 #include "TINEntity.h"
 #include "ImportPts.h"
