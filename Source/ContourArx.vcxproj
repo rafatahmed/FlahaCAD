@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <!-- MSVC v143 is binary-compatible with the ObjectARX 2018 v140 libraries. -->
+    <PlatformToolset>v143</PlatformToolset>
+    <!-- The legacy MFC UI source uses ANSI CString and char buffers. ObjectARX
+         remains Unicode internally, independently of this MFC setting. -->
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <!-- MSVC v143 is binary-compatible with the ObjectARX 2018 v140 libraries. -->
+    <PlatformToolset>v143</PlatformToolset>
+    <!-- The legacy MFC UI source uses ANSI CString and char buffers. ObjectARX
+         remains Unicode internally, independently of this MFC setting. -->
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{CC834B45-E862-4207-97DE-F76A28425E76}</ProjectGuid>
+    <Keyword>MFCProj</Keyword>
+    <RootNamespace>ContourArx</RootNamespace>
+  </PropertyGroup>
+  <!-- An ARX is a DLL loaded by AutoCAD, not a standalone executable. -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LocalDebuggerCommand>C:\Program Files\Autodesk\AutoCAD 2018\acad.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>C:\Program Files\Autodesk\AutoCAD 2018</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LocalDebuggerCommand>C:\Program Files\Autodesk\AutoCAD 2018\acad.exe</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>C:\Program Files\Autodesk\AutoCAD 2018</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="ContourArx.Local.props" Condition="exists('ContourArx.Local.props')" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <!-- Set in ContourArx.Local.props or pass /p:ObjectArx2018Dir=... to MSBuild. -->
+    <ObjectArx2018Dir Condition="'$(ObjectArx2018Dir)' == ''">$(ObjectArxSdkDir)</ObjectArx2018Dir>
+    <ObjectArxIncludeDir Condition="'$(ObjectArxIncludeDir)' == ''">$(ObjectArx2018Dir)inc</ObjectArxIncludeDir>
+    <ObjectArxPlatformIncludeDir Condition="'$(ObjectArxPlatformIncludeDir)' == ''">$(ObjectArx2018Dir)inc-x64</ObjectArxPlatformIncludeDir>
+    <ObjectArxLibDir Condition="'$(ObjectArxLibDir)' == ''">$(ObjectArx2018Dir)lib-x64</ObjectArxLibDir>
+    <TargetName>ContourArx</TargetName>
+    <TargetExt>.arx</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- Ensure the UCRT headers (including crtdbg.h) are available to MFC. -->
+      <AdditionalIncludeDirectories>C:\Program Files %28x86%29\Windows Kits\10\Include\10.0.26100.0\ucrt;$(ProjectDir);$(ProjectDir)GridControlSource\GridCtrl_src;$(ProjectDir)GridControlSource\NewCellTypes;$(ObjectArxIncludeDir);$(ObjectArxPlatformIncludeDir);$(UniversalCRT_IncludePath);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>ACRXAPP;ACRX_APP;STRICT;WIN32;_WINDOWS;_WINDLL;_AFXDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WarningLevel>Level4</WarningLevel>
+      <ConformanceMode>false</ConformanceMode>
+      <!-- GridCtrl is VC6-era code that relies on for-loop variables remaining
+           in the enclosing scope. Keep that legacy rule while it is ported. -->
+      <AdditionalOptions>/Zc:forScope- %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>acad.lib;accore.lib;ac1st22.lib;rxapi.lib;acdb22.lib;acge22.lib;acgiapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- Keep the SDK libraries explicit so command-line builds do not depend
+           on a Visual Studio developer-prompt environment. -->
+      <AdditionalLibraryDirectories>$(ObjectArxLibDir);C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\lib\x64;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.26100.0\um\x64;$(VC_LibraryPath_x64);$(UniversalCRT_LibraryPath);$(WindowsSDK_LibraryPath_x64);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <ModuleDefinitionFile>ContourArx.def</ModuleDefinitionFile>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Debug'">
+    <ClCompile>
+      <!-- stdafx.h temporarily undefines _DEBUG while loading MFC for the production AutoCAD host. -->
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>Disabled</Optimization>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;RADPACK;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Optimization>MaxSpeed</Optimization>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="*.cpp" Exclude="stdafx.cpp;LicenseKeySelectionDlg.cpp;ProtectionInterface.cpp;ProtectApp.cpp" />
+    <ClCompile Include="GridControlSource\GridCtrl_src\*.cpp" />
+    <ClCompile Include="GridControlSource\NewCellTypes\*.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClInclude Include="*.h" />
+    <ClInclude Include="GridControlSource\GridCtrl_src\*.h" />
+    <ClInclude Include="GridControlSource\NewCellTypes\*.h" />
+    <ResourceCompile Include="ContourArx.rc" />
+    <None Include="ContourArx.def" />
+  </ItemGroup>
+  <Target Name="ValidateMigrationInputs" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(ObjectArx2018Dir)' == ''" Text="Set ObjectArx2018Dir to the AutoCAD 2018 ObjectARX SDK root (for example C:\ObjectARX 2018\)." />
+    <Error Condition="!Exists('$(ObjectArxIncludeDir)\acdb.h')" Text="ObjectARX 2018 headers not found at $(ObjectArxIncludeDir). Check ObjectArx2018Dir/ObjectArxIncludeDir." />
+    <Error Condition="!Exists('$(ObjectArxPlatformIncludeDir)')" Text="The x64 ObjectARX header directory was not found at $(ObjectArxPlatformIncludeDir). Check ObjectArxPlatformIncludeDir." />
+    <Error Condition="!Exists('$(ObjectArxLibDir)\acad.lib')" Text="The x64 ObjectARX library acad.lib was not found at $(ObjectArxLibDir). Check ObjectArxLibDir." />
+    <Error Condition="!Exists('$(ObjectArxLibDir)\acdb22.lib') Or !Exists('$(ObjectArxLibDir)\acge22.lib')" Text="Required ObjectARX 2018 x64 libraries are missing at $(ObjectArxLibDir)." />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

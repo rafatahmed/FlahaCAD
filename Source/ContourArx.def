@@ -1,0 +1,4 @@
+LIBRARY     ContourArx
+
+EXPORTS     acrxEntryPoint
+            acrxGetApiVersion

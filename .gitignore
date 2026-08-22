@@ -1,0 +1,57 @@
+# Local ObjectARX SDK configuration and downloaded/extracted SDKs
+Source/ContourArx.Local.props
+ObjectARX*/
+Autodesk_ObjectARX_*.exe
+%SystemDrive%/
+
+# Visual Studio and user-specific state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.VC.db-shm
+*.VC.db-wal
+*.ipch
+
+# MSBuild and C++ compiler output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Xx]64/
+[Xx]86/
+Source/x64/
+*.tlog
+*.lastbuildstate
+*.recipe
+*.log
+*.pdb
+*.ilk
+*.idb
+*.ipdb
+*.iobj
+*.exp
+*.lib
+*.pch
+*.obj
+*.res
+*.arx
+*.dep
+
+# AutoCAD runtime, recovery, and backup files
+*.ac$
+*.sv$
+*.bak
+*.dwl
+*.dwl2
+*.err
+
+# OS and editor clutter
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.temp
