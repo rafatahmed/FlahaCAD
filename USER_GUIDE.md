@@ -91,6 +91,17 @@ earthwork quantities in dedicated road-design software before construction.
 
 ## Command reference
 
+### Drafting title blocks
+
+`FLTitleBlockManager` opens the Flaha Title Block Manager. Enter project,
+project number, client, sheet, drawing, responsibility, and revision details,
+then choose Landscape or Portrait. The manager creates a new paper-space sheet
+when run from Model space, or uses the active Layout tab. It applies A3,
+millimetres, 1:1 paper scale, and `DWG To PDF.pc3`, then inserts the title
+block automatically at the lower-left corner. `FLTitleBlock` opens the same
+manager for compatibility. Use `FLEditTitleBlock` to update a selected Flaha
+title block.
+
 | Command | Purpose |
 | --- | --- |
 | `AboutContour` | Shows FlahaCAD information. Use this first to confirm loading. |

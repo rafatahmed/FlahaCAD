@@ -94,13 +94,22 @@ through an existing AutoCAD command.
 
 ### Title Block
 
-- Title Block Manager to insert, update, and replace title blocks
+- Release 1 complete (2026-08-23): Title Block Manager creates an A3 layout
+  and inserts the branded, attributed title block.
+- Release 2 current: manage existing sheets—list title blocks, select a sheet,
+  edit attributes, apply project/client changes, and replace templates while
+  preserving matching values.
 - Smart title blocks populated with project name, number, client, scale, date,
   drawn by, checked by, and revision fields
+- Project and client are independent fields: a project may contain sheets for
+  different clients or scoped work packages.
 - Auto-fill data from Flaha Admin project settings or Sheet Set
 - Revision cloud and revision-table tools
 - A0, A1, A2, A3, and custom templates
 - Batch title-block attribute editor
+
+Implementation detail: see [Title Block Manager](TITLE_BLOCK_MANAGER.md) for
+the shared data model and staged delivery plan.
 
 ### Sheet Set
 

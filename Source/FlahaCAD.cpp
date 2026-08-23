@@ -27,6 +27,7 @@
 #include "SubRoutines.h"
 #include "RailwayDsgnTemplateDlg.h"
 #include "VAlignment.h"
+#include "TitleBlock.h"
 
 #ifdef _DEBUG
 	#include "CutFillCalculatorForXSection.h"
@@ -226,6 +227,18 @@ static BOOL initApp(void)
 
 	LegacyAddCommand(acedRegCmds, "ANNOTATION", "RevertPLine",		"RevertPLine",			ACRX_CMD_MODAL, CPLineDataExtractor::RevertPLine);		CContourApp::RegisterCmd("RevertPLine");
 	LegacyAddCommand(acedRegCmds, "ANNOTATION", "DividePLine",		"DividePLine",			ACRX_CMD_MODAL, CPLineDataExtractor::DividePLine);		CContourApp::RegisterCmd("DividePLine");
+
+	// Drafting: title-block commands work in a layout (paper space).
+	CContourApp::RegisterCmdGroup("DRAFTING");
+	LegacyAddCommand(acedRegCmds, "DRAFTING", "FLTitleBlockManager", "FLTitleBlockManager",
+		ACRX_CMD_MODAL | ACRX_CMD_NOMULTIPLE, CTitleBlock::InsertA3Landscape);
+	CContourApp::RegisterCmd("FLTitleBlockManager");
+	LegacyAddCommand(acedRegCmds, "DRAFTING", "FLTitleBlock", "FLTitleBlock",
+		ACRX_CMD_MODAL | ACRX_CMD_NOMULTIPLE, CTitleBlock::InsertA3Landscape);
+	CContourApp::RegisterCmd("FLTitleBlock");
+	LegacyAddCommand(acedRegCmds, "DRAFTING", "FLEditTitleBlock", "FLEditTitleBlock",
+		ACRX_CMD_MODAL | ACRX_CMD_NOMULTIPLE, CTitleBlock::EditSelected);
+	CContourApp::RegisterCmd("FLEditTitleBlock");
 
 #ifdef _DEBUG
 	////////////////////////////////////////////////////////////////////////////////////////////////

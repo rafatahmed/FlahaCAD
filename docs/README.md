@@ -11,6 +11,7 @@ Use this index to navigate FlahaCAD documentation.
 | [Encoding policy](ENCODING.md) | Developers | Legacy text boundary and non-ASCII behavior |
 | [Product structure](PRODUCT_STRUCTURE.md) | Product and UX teams | Target FlahaCAD Ribbon tabs and modules |
 | [Drafting module](DRAFTING_MODULE.md) | Product and UX teams | Detailed Drafting Ribbon feature scope |
+| [Title Block Manager](TITLE_BLOCK_MANAGER.md) | Product and engineering teams | Sheet and title-block delivery plan |
 | [Migration guide](../MIGRATION-AUTOCAD-2018.md) | Developers | ObjectARX 2018 migration and compatibility details |
 | [Audit record](AUDIT.md) | Maintainers | Known technical risks and remediation priorities |
 | [Remediation plan](REMEDIATION_PLAN.md) | Maintainers | Scoped work items, acceptance criteria, and sequencing |

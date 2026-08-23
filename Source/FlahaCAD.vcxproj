@@ -68,7 +68,7 @@
       <ConformanceMode>false</ConformanceMode>
       <!-- GridCtrl is VC6-era code that relies on for-loop variables remaining
            in the enclosing scope. Keep that legacy rule while it is ported. -->
-      <AdditionalOptions>/Zc:forScope- %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions>/Zc:forScope- /FS %(AdditionalOptions)</AdditionalOptions>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
     </ClCompile>
